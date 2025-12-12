@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Yuk holatini tekshirish</h2>
+
+<input id="clientId" placeholder="Client ID (raqam)">
+<button id="check">Tekshir</button>
+
+<div id="results"></div>
+
+<script>
+document.getElementById('check').addEventListener('click', async ()=> {
+  const id = document.getElementById('clientId').value.trim();
+  if(!id) return alert("Client ID kiriting");
+
+  const res = await fetch('/api/shipments/' + id);
+  const data = await res.json();
+
+  const box = document.getElementById('results');
+  if(data.length === 0){
+    box.innerHTML = "<p>Bu ID bo'yicha yuk topilmadi.</p>";
+    return;
+  }
+
+  box.innerHTML = "<table><tr><th>Trek</th><th>Nimasi</th><th>Status</th><th>Sana</th></tr>" +
+    data.map(s => `<tr>
+      <td>${s.tracking}</td>
+      <td>${s.item}</td>
+      <td>${s.status}</td>
+      <td>${new Date(s.createdAt).toLocaleString()}</td>
+    </tr>`).join('') +
+  "</table>";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin panel</h2>
+
+<input id="pass" placeholder="Parol kiriting" type="password">
+<button id="login">Kirish</button>
+
+<div id="panel" style="display:none;">
+  <h3>Yangi yuk qo'shish</h3>
+  <input id="cid" placeholder="Client ID">
+  <input id="trk" placeholder="Trek raqam">
+  <input id="item" placeholder="Nimasi (Futbolka)">
+  <input id="status" placeholder="Status (Yo‘lda)">
+  <textarea id="note" placeholder="Izoh"></textarea>
+
+  <button id="add">Qo'shish</button>
+  <p id="msg"></p>
+</div>
+
+<script>
+const ADMIN_PASS = "jon28";
+
+document.getElementById("login").addEventListener("click", ()=>{
+  if(document.getElementById("pass").value === ADMIN_PASS){
+    document.getElementById("panel").style.display = "block";
+  } else {
+    alert("Parol xato");
+  }
+});
+
+document.getElementById("add").addEventListener("click", async ()=> {
+  const body = {
+    client_id: Number(cid.value),
+    tracking: trk.value,
+    item: item.value,
+    status: status.value || "Yo‘lda",
+    note: note.value
+  };
+
+  const res = await fetch('/api/shipments', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  });
+
+  document.getElementById('msg').innerText =
+    res.ok ? "Qo‘shildi!" : "Xatolik!";
+});
+</script>
+
+</body>
+</html>
